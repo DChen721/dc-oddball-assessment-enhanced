@@ -28,7 +28,7 @@ with contact_centers as (
 , final as (
 
   select
-    date_trunc(date(interactions.timestamp, 'America/New_York'), month) as month
+    date_trunc(date(interactions.interaction_start, 'America/New_York'), month) as month
     , contact_centers.contact_center_name
     , coalesce(service_categories.department, 'Unknown') as department
     , count(*) as total_interactions
