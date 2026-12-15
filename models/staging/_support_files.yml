@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: support_files
+    description: Support change feeds from Cloud Storage by default, or checked-in seeds in demo mode.
+    database: "{{ target.database if var('support_demo', false) else var('support_raw_project', target.database) }}"
+    schema: "{{ target.schema ~ '_support_demo_raw' if var('support_demo', false) else var('support_raw_dataset', target.schema ~ '_support_raw') }}"
+    tables:
+      - name: agents
+      - name: contact_centers
+      - name: service_categories
+      - name: interactions
+      - name: processed_files
+        description: One committed file per entity and extract month, including header-only deltas.

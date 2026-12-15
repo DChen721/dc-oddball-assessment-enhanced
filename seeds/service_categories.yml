@@ -1,0 +1,34 @@
+version: 2
+
+anchors:
+  - &category_id Identifier used to match the same service category across extracts.
+  - &category_name Display name of the service category.
+  - &department Department responsible for the service category.
+  - &delta_columns
+    - name: category_id
+      description: *category_id
+    - name: category_name
+      description: *category_name
+    - name: department
+      description: *department
+    - name: action
+      description: Source operation to apply for this record (add, update, or delete).
+
+seeds:
+  - name: service_categories
+    description: Full January 2025 baseline extract of support service categories and their departments, keyed by category ID.
+    columns:
+      - name: category_id
+        description: *category_id
+      - name: category_name
+        description: *category_name
+      - name: department
+        description: *department
+
+  - name: service_categories_delta_202502
+    description: February 2025 changes to apply to the January service category baseline by category ID.
+    columns: *delta_columns
+
+  - name: service_categories_delta_202503
+    description: March 2025 changes to apply to the February service category state by category ID.
+    columns: *delta_columns

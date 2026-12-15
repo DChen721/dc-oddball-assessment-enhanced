@@ -1,0 +1,30 @@
+version: 2
+
+anchors:
+  - &contact_center_id Identifier used to match the same contact center across extracts.
+  - &contact_center_name Display name of the contact center as supplied by the source.
+  - &location Geographic location of the contact center as supplied by the source.
+  - &delta_columns
+    - name: contact_center_id
+      description: *contact_center_id
+    - name: contact_center_name
+      description: *contact_center_name
+    - name: location
+      description: *location
+    - name: action
+      description: Source operation to apply for this record (add, update, or delete).
+
+seeds:
+  - name: contact_centers
+    description: Full January 2025 baseline extract of contact centers, keyed by contact center ID.
+    columns:
+      - name: contact_center_id
+        description: *contact_center_id
+      - name: contact_center_name
+        description: *contact_center_name
+      - name: location
+        description: *location
+
+  - name: contact_centers_delta_202503
+    description: March 2025 changes to apply by contact center ID. No February contact center delta was supplied.
+    columns: *delta_columns

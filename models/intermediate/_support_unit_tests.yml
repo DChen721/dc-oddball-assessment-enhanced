@@ -1,0 +1,19 @@
+version: 2
+
+unit_tests:
+  - name: contact_center_carries_forward_until_deleted
+    model: int_contact_centers
+    given:
+      - input: ref('stg_contact_centers')
+        rows:
+          - {contact_center_id: CC1, contact_center_name: First, location: Boston, action: init, update_month: '2025-01-01', contact_center_extract_key: jan}
+          - {contact_center_id: CC1, action: delete, update_month: '2025-03-01', contact_center_extract_key: mar}
+      - input: ref('int_snapshot_months')
+        rows:
+          - {snapshot_month: '2025-01-01'}
+          - {snapshot_month: '2025-02-01'}
+          - {snapshot_month: '2025-03-01'}
+    expect:
+      rows:
+        - {contact_center_id: CC1, contact_center_name: First, snapshot_month: '2025-01-01'}
+        - {contact_center_id: CC1, contact_center_name: First, snapshot_month: '2025-02-01'}

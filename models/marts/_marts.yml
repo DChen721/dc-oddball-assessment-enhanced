@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: dim_agents_current
+    description: One row per support agent retained in the latest agent snapshot, with the agent's contact center and service category assignments as of that snapshot.
+    columns:
+      - name: agent_id
+        description: "{{ doc('agent_id') }}"
+        data_tests: [unique, not_null]
+      - name: full_name
+        description: "{{ doc('agent_full_name') }}"
+      - name: contact_center_id
+        description: "{{ doc('agent_contact_center_id') }}"
+      - name: hire_date
+        description: "{{ doc('agent_hire_date') }}"
+      - name: category_id
+        description: "{{ doc('agent_category_id') }}"
+      - name: snapshot_month
+        description: "{{ doc('snapshot_month') }}"
+
+  - name: dim_contact_centers_current
+    description: One row per contact center retained in the latest contact center snapshot, with its display name and location for reporting.
+    columns:
+      - name: contact_center_id
+        description: "{{ doc('contact_center_id') }}"
+        data_tests: [unique, not_null]
+      - name: contact_center_name
+        description: "{{ doc('contact_center_name') }}"
+      - name: location
+        description: "{{ doc('contact_center_location') }}"
+      - name: snapshot_month
+        description: "{{ doc('snapshot_month') }}"
+
+  - name: dim_service_categories_current
+    description: One row per service category retained in the latest category snapshot, with the category name and department for reporting.
+    columns:
+      - name: category_id
+        description: "{{ doc('service_category_id') }}"
+        data_tests: [unique, not_null]
+      - name: category_name
+        description: "{{ doc('service_category_name') }}"
+      - name: department
+        description: "{{ doc('service_category_department') }}"
+      - name: snapshot_month
+        description: "{{ doc('snapshot_month') }}"
+
+  - name: fct_interactions_current
+    description: One row per support interaction retained in the latest interaction snapshot. Includes interactions from earlier months that are still present in that snapshot and keeps dimension IDs as recorded on the interaction.
+    columns:
+      - name: interaction_id
+        description: "{{ doc('interaction_id') }}"
+        data_tests: [unique, not_null]
+      - name: timestamp
+        description: "{{ doc('interaction_timestamp') }}"
+      - name: channel
+        description: "{{ doc('interaction_channel') }}"
+      - name: category_id
+        description: "{{ doc('interaction_category_id') }}"
+      - name: agent_id
+        description: "{{ doc('interaction_agent_id') }}"
+      - name: contact_center_id
+        description: "{{ doc('interaction_contact_center_id') }}"
+      - name: interaction_start
+        description: "{{ doc('interaction_start') }}"
+      - name: agent_resolution_timestamp
+        description: "{{ doc('interaction_agent_resolution_timestamp') }}"
+      - name: interaction_end
+        description: "{{ doc('interaction_end') }}"
+      - name: call_duration_minutes
+        description: "{{ doc('interaction_call_duration_minutes') }}"
+      - name: satisfaction_rating
+        description: "{{ doc('interaction_satisfaction_rating') }}"
+      - name: snapshot_month
+        description: "{{ doc('snapshot_month') }}"

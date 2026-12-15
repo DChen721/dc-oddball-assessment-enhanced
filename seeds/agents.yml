@@ -1,0 +1,44 @@
+version: 2
+
+anchors:
+  - &agent_id Identifier used to match the same agent across extracts.
+  - &full_name Agent's full name as supplied by the source.
+  - &contact_center_id Identifier of the contact center to which the agent is assigned.
+  - &hire_date Calendar date on which the agent was hired.
+  - &category_id Identifier of the service category to which the agent is assigned.
+  - &delta_columns
+    - name: agent_id
+      description: *agent_id
+    - name: full_name
+      description: *full_name
+    - name: contact_center_id
+      description: *contact_center_id
+    - name: hire_date
+      description: *hire_date
+    - name: category_id
+      description: *category_id
+    - name: action
+      description: Source operation to apply for this record (add, update, or delete).
+
+seeds:
+  - name: agents
+    description: Full January 2025 baseline extract of support agents and their assignments, keyed by agent ID.
+    columns:
+      - name: agent_id
+        description: *agent_id
+      - name: full_name
+        description: *full_name
+      - name: contact_center_id
+        description: *contact_center_id
+      - name: hire_date
+        description: *hire_date
+      - name: category_id
+        description: *category_id
+
+  - name: agents_delta_202502
+    description: February 2025 changes to apply to the January agent baseline by agent ID.
+    columns: *delta_columns
+
+  - name: agents_delta_202503
+    description: March 2025 changes to apply to the February agent state by agent ID.
+    columns: *delta_columns

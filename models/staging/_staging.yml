@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: stg_agents
+    description: Loaded agent baseline and deltas, at one row per agent ID and extract month.
+    columns:
+      - name: agent_id
+        description: "{{ doc('agent_id') }}"
+      - name: full_name
+        description: "{{ doc('agent_full_name') }}"
+      - name: contact_center_id
+        description: "{{ doc('agent_contact_center_id') }}"
+      - name: hire_date
+        description: "{{ doc('agent_hire_date') }}"
+      - name: category_id
+        description: "{{ doc('agent_category_id') }}"
+      - name: action
+        description: "{{ doc('extract_action') }}"
+      - name: update_month
+        description: "{{ doc('update_month') }}"
+      - name: agent_extract_key
+        description: Primary key generated from the agent ID and source extract month.
+        data_tests: [unique, not_null]
+
+  - name: stg_contact_centers
+    description: Loaded contact center baseline and deltas, at one row per contact center ID and extract month. No change rows are needed for a month without a delta.
+    columns:
+      - name: contact_center_id
+        description: "{{ doc('contact_center_id') }}"
+      - name: contact_center_name
+        description: "{{ doc('contact_center_name') }}"
+      - name: location
+        description: "{{ doc('contact_center_location') }}"
+      - name: action
+        description: "{{ doc('extract_action') }}"
+      - name: update_month
+        description: "{{ doc('update_month') }}"
+      - name: contact_center_extract_key
+        description: Primary key generated from the contact center ID and source extract month.
+        data_tests: [unique, not_null]
+
+  - name: stg_service_categories
+    description: Loaded service category baseline and deltas, at one row per category ID and extract month.
+    columns:
+      - name: category_id
+        description: "{{ doc('service_category_id') }}"
+      - name: category_name
+        description: "{{ doc('service_category_name') }}"
+      - name: department
+        description: "{{ doc('service_category_department') }}"
+      - name: action
+        description: "{{ doc('extract_action') }}"
+      - name: update_month
+        description: "{{ doc('update_month') }}"
+      - name: category_extract_key
+        description: Primary key generated from the category ID and source extract month.
+        data_tests: [unique, not_null]
+
+  - name: stg_interactions
+    description: Loaded interaction baseline and deltas, at one row per interaction ID and extract month. The loader normalizes change actions and applies explicit field types.
+
+    columns:
+      - name: interaction_id
+        description: "{{ doc('interaction_id') }}"
+      - name: timestamp
+        description: "{{ doc('interaction_timestamp') }}"
+      - name: channel
+        description: "{{ doc('interaction_channel') }}"
+      - name: category_id
+        description: "{{ doc('interaction_category_id') }}"
+      - name: agent_id
+        description: "{{ doc('interaction_agent_id') }}"
+      - name: contact_center_id
+        description: "{{ doc('interaction_contact_center_id') }}"
+      - name: interaction_start
+        description: "{{ doc('interaction_start') }}"
+      - name: agent_resolution_timestamp
+        description: "{{ doc('interaction_agent_resolution_timestamp') }}"
+      - name: interaction_end
+        description: "{{ doc('interaction_end') }}"
+      - name: call_duration_minutes
+        description: "{{ doc('interaction_call_duration_minutes') }}"
+      - name: satisfaction_rating
+        description: "{{ doc('interaction_satisfaction_rating') }}"
+      - name: action
+        description: "{{ doc('extract_action') }}"
+      - name: update_month
+        description: "{{ doc('update_month') }}"
+      - name: interaction_extract_key
+        description: Primary key generated from the interaction ID and source extract month.
+        data_tests: [unique, not_null]

@@ -1,0 +1,92 @@
+version: 2
+
+anchors:
+  - &interaction_id Identifier used to match the same support interaction across extracts.
+  - &timestamp UTC timestamp on the source record. It can change in a delta while the interaction start remains unchanged.
+  - &channel Support channel through which the interaction was received, such as phone or web.
+  - &category_id Identifier of the service category assigned to the interaction.
+  - &agent_id Identifier of the agent associated with the interaction.
+  - &contact_center_id Identifier of the contact center associated with the interaction.
+  - &interaction_start UTC timestamp when the interaction began.
+  - &agent_resolution_timestamp UTC timestamp when the agent recorded the interaction as resolved.
+  - &interaction_end UTC timestamp when the interaction ended, if recorded.
+  - &call_duration_minutes Call duration in minutes as supplied by the source; may be blank if unavailable.
+  - &satisfaction_rating Customer satisfaction rating as supplied by the source; may be blank when no rating was recorded.
+  - &delta_columns
+    - name: interaction_id
+      description: *interaction_id
+    - name: timestamp
+      description: *timestamp
+    - name: channel
+      description: *channel
+    - name: category_id
+      description: *category_id
+    - name: agent_id
+      description: *agent_id
+    - name: contact_center_id
+      description: *contact_center_id
+    - name: interaction_start
+      description: *interaction_start
+    - name: agent_resolution_timestamp
+      description: *agent_resolution_timestamp
+    - name: interaction_end
+      description: *interaction_end
+    - name: call_duration_minutes
+      description: *call_duration_minutes
+    - name: satisfaction_rating
+      description: *satisfaction_rating
+    - name: action
+      description: Source operation to apply for this interaction (add, update, or delete).
+
+seeds:
+  - name: interactions
+    description: Full January 2025 baseline extract of customer support interactions, keyed by interaction ID.
+    config:
+      column_types:
+        timestamp: TIMESTAMP
+        interaction_start: TIMESTAMP
+        agent_resolution_timestamp: TIMESTAMP
+        interaction_end: TIMESTAMP
+    columns:
+      - name: interaction_id
+        description: *interaction_id
+      - name: timestamp
+        description: *timestamp
+      - name: channel
+        description: *channel
+      - name: category_id
+        description: *category_id
+      - name: agent_id
+        description: *agent_id
+      - name: contact_center_id
+        description: *contact_center_id
+      - name: interaction_start
+        description: *interaction_start
+      - name: agent_resolution_timestamp
+        description: *agent_resolution_timestamp
+      - name: interaction_end
+        description: *interaction_end
+      - name: call_duration_minutes
+        description: *call_duration_minutes
+      - name: satisfaction_rating
+        description: *satisfaction_rating
+
+  - name: interactions_delta_202502
+    description: February 2025 additions, updates, and deletions to apply to the January interaction baseline by interaction ID.
+    config:
+      column_types:
+        timestamp: TIMESTAMP
+        interaction_start: TIMESTAMP
+        agent_resolution_timestamp: TIMESTAMP
+        interaction_end: TIMESTAMP
+    columns: *delta_columns
+
+  - name: interactions_delta_202503
+    description: March 2025 additions, updates, and deletions to apply to the February interaction state by interaction ID.
+    config:
+      column_types:
+        timestamp: TIMESTAMP
+        interaction_start: TIMESTAMP
+        agent_resolution_timestamp: TIMESTAMP
+        interaction_end: TIMESTAMP
+    columns: *delta_columns

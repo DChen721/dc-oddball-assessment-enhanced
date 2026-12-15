@@ -1,0 +1,18 @@
+version: 2
+
+unit_tests:
+  - name: support_report_keeps_interactions_with_deleted_categories
+    model: support_report
+    given:
+      - input: ref('fct_interactions_current')
+        rows:
+          - {interaction_id: INT1, timestamp: '2025-03-15 12:00:00+00', contact_center_id: CC1, category_id: DELETED, channel: phone, call_duration_minutes: 12}
+      - input: ref('dim_contact_centers_current')
+        rows:
+          - {contact_center_id: CC1, contact_center_name: Boston}
+      - input: ref('dim_service_categories_current')
+        rows:
+          - {category_id: OTHER, department: Technical}
+    expect:
+      rows:
+        - {month: '2025-03-01', contact_center_name: Boston, department: Unknown, total_interactions: 1, total_calls: 1, total_call_duration: 12}
